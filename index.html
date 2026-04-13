@@ -1,0 +1,864 @@
+============================================================ -->
+
+  <!-- EDIT THIS: Change the tab title to your game name -->
+  <title>My Game Design Document</title>
+
+  <!-- DO NOT EDIT: This is the styling for the whole page -->
+  <style>
+    /* --- Page foundation --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #b27667;
+      color: #9d5746;
+      line-height: 1.7;
+    }
+
+    /* --- Header / Hero Banner --- */
+    header {
+      background: linear-gradient(135deg, #8f584a 0%, #ba887c 50%, #8f584a 100%);
+      border-bottom: 3px solid #9d5746;
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(124,92,191,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .game-genre-badge {
+      display: inline-block;
+      background: rgb(195,132,117);
+      border: 1px solid #533027;
+      color: #533027;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 800;
+      color: #533027;
+      text-shadow: 0 0 30px rgb(51,32,27);
+      margin-bottom: 10px;
+    }
+
+    .header-subtitle {
+      color: #533027;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .meta-chip {
+      background: rgb(196,149,137);
+      border: 1px solid rgb(64,35,28);
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      color: #553229;
+    }
+
+    .meta-chip strong {
+      color:#33201b ;
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      background: #835246;
+      border-bottom: 1px solid #735a54;
+      padding: 0 20px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #2a150f;
+      text-decoration: none;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: #553229;
+      border-bottom-color: #33201b;
+    }
+
+    /* --- Main content area --- */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* --- Section cards --- */
+    .section-card {
+      background: #7b483b;
+      border: 1px solid #2a150f;
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+
+    .section-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color:#33201b;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #33201b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-number {
+      background:rgb(182,146,137);
+      color: #543128;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    .section-card p {
+      color: #261511;
+      margin-bottom: 14px;
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* --- Two-column info grid (used in section 1) --- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      background: #c68575;
+      border: 1px solid #000000;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .info-box .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color:#000000;
+      margin-bottom: 4px;
+    }
+
+    .info-box .value {
+      font-size: 0.95rem;
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* --- Control list (used in section 3) --- */
+    .control-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .control-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #24120e;
+      color: #000000;
+    }
+
+    .control-list li:last-child {
+      border-bottom: none;
+    }
+
+    .key-badge {
+      background: #542b22;
+      border: 1px solid #ffffff;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      color: #ffffff;
+      white-space: nowrap;
+      font-family: monospace;
+      flex-shrink: 0;
+    }
+
+    /* --- Variable tracker table (used in section 4) --- */
+    .var-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .var-table th {
+      text-align: left;
+      color: #000000;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #542b22;
+    }
+
+    .var-table td {
+      padding: 10px 12px;
+      color: #000000;
+      border-bottom: 1px solid #000000;
+    }
+
+    .var-table td:first-child {
+      color: #ffffff;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+
+    /* --- If/Then rule list (used in section 4) --- */
+    .rule-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .rule-list li {
+      background: #ffffff;
+      border-left: 3px solid #000000;
+      border-radius: 0 6px 6px 0;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      color: #000000;
+      font-size: 0.92rem;
+    }
+
+    .rule-list li span.if-word {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .rule-list li span.then-word {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* --- Game loop steps (section 5) --- */
+    .loop-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      margin-top: 12px;
+    }
+
+    .loop-steps li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #000000;
+      color: #ffffff;
+    }
+
+    .loop-steps li:last-child {
+      border-bottom: none;
+    }
+
+    .loop-steps li::before {
+      content: counter(step-counter);
+      background: rgba(124,92,191,0.25);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* --- Flowchart box (section 7) --- */
+    .flowchart {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .flow-box {
+      background: #ffffff;
+      border: 1px solid #3a3a60;
+      border-radius: 8px;
+      padding: 10px 22px;
+      text-align: center;
+      color: #000000;
+      font-size: 0.9rem;
+      min-width: 200px;
+      max-width: 320px;
+    }
+
+    .flow-box.decision {
+      background: rgb(233,195,185);
+      border-color: #5040a0;
+      color: #000000;
+    }
+
+    .flow-box.start-end {
+      background:  rgb(233,195,185);
+      border-color: #208060;
+      color: #000000;
+      border-radius: 30px;
+    }
+
+    .flow-arrow {
+      color: #000000;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      padding: 2px 0;
+    }
+
+    .flow-branch {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+
+    .flow-branch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .flow-branch-label {
+      font-size: 0.75rem;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    /* --- Playtesting change box --- */
+    .change-block {
+      background: #ffffff;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+
+    .change-block .problem-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+
+    .change-block .fix-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #000000;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .change-block p {
+      font-size: 0.92rem;
+    }
+
+    /* --- Image placeholder --- */
+    .image-placeholder {
+      border: 2px dashed #542b22;
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      color: #542b22;
+      font-size: 0.9rem;
+      margin-top: 16px;
+    }
+
+    .image-placeholder p {
+      color: #000000!important;
+    }
+
+    /* Place an actual image like this:
+       <img src="YOUR-IMAGE-NAME.png" alt="describe your image" class="game-image"> */
+    .game-image {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 16px;
+      display: block;
+    }
+
+    /* --- Footer --- */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: #4040 70;
+      font-size: 0.8rem;
+      border-top: 1px solid #000000;
+      color: #000000;
+    }
+  </style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">SharePoint App</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:Order msdt:dt="string">17800.0000000000</mso:Order>
+<mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
+<mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">SharePoint App</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
+<mso:TemplateUrl msdt:dt="string"></mso:TemplateUrl>
+<mso:ReferenceId msdt:dt="string"></mso:ReferenceId>
+<mso:ContentTypeId msdt:dt="string">0x0101000B8E9CBCE2438E41AA7DB1757D2E7555</mso:ContentTypeId>
+<mso:TriggerFlowInfo msdt:dt="string"></mso:TriggerFlowInfo>
+<mso:_SourceUrl msdt:dt="string"></mso:_SourceUrl>
+<mso:_SharedFileIndex msdt:dt="string"></mso:_SharedFileIndex>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+
+  <!-- ============================================================
+    HEADER SECTION
+    Edit the game title, your name, class period, and game type
+    ============================================================ -->
+  <header>
+
+    <!-- EDIT THIS: Change "Digital Game" to your game type.
+         Options: Digital Game | Card Game | Board Game | Tabletop RPG -->
+    <div class="game-genre-badge">Digital Game</div>
+
+    <!-- EDIT THIS: Replace with your game title -->
+    <h1>Charlatan</h1>
+
+    <!-- EDIT THIS: Your name(s) and class period -->
+    <p class="header-subtitle">By mercy juarez &nbsp;·&nbsp; Period 7</p>
+
+    <!-- EDIT THIS: Fill in the info chips below -->
+    <div class="header-meta">
+
+      <div class="meta-chip">
+        <strong>Platform</strong>
+        <!-- EDIT THIS: e.g. Computer / Mobile / Card Game / Board Game -->
+        card game
+      </div>
+
+      <div class="meta-chip">
+        <strong>Genre</strong>
+        <!-- EDIT THIS: e.g. Platformer / Puzzle / Card Game / Strategy -->
+        multiplayer 
+      </div>
+
+      <div class="meta-chip">
+        <strong>Audience</strong>
+        <!-- EDIT THIS: Who is this game for? -->
+        Ages 10+
+      </div>
+
+      <div class="meta-chip">
+        <strong>Engine / Tools</strong>
+        <!-- EDIT THIS: Unity / Scratch / Tabletop / Other -->
+        irl cards
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+    NAVIGATION BAR
+    You can rename these links if you rename your sections,
+    but the "#section-id" part must match the id="" of each section
+    ============================================================ -->
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#goal">Goal</a>
+    <a href="#controls">Controls</a>
+    <a href="#mechanics">Mechanics</a>
+    <a href="#loop">Game Loop</a>
+    <a href="#playtesting">Playtesting</a>
+    <a href="#flowchart">Flowchart</a>
+    <a href="#reflection">Reflection</a>
+  </nav>
+
+  <!-- ============================================================
+    MAIN CONTENT
+    Each section is a "card". Edit the text inside each section.
+    ============================================================ -->
+  <main>
+
+    <!-- ── SECTION 1: OVERVIEW ── -->
+    <section class="section-card" id="overview">
+      <h2><span class="section-number">01</span> Game Overview</h2>
+
+      <!-- EDIT THIS: Write a 2–4 sentence summary of your game -->
+      <p>
+        charlatan a fun game allowing u see if your detective skills are goated or nah.
+      </p>
+
+      <!-- EDIT THIS: Fill in the boxes below with your game's info -->
+      <div class="info-grid">
+
+        <div class="info-box">
+          <div class="label">Game Type</div>
+          <div class="value">2D Digital Game</div>
+        </div>
+
+        <div class="info-box">
+          <div class="label">Platform</div>
+          <div class="value">irl card game</div>
+        </div>
+
+        <div class="info-box">
+          <div class="label">Target Audience</div>
+          <div class="value">Ages 10 and up</div>
+        </div>
+
+        <div class="info-box">
+          <div class="label">Engine / Tools</div>
+          <div class="value">card game</div>
+        </div>
+
+      </div>
+
+      <!-- OPTIONAL: Add a screenshot or concept art here.
+           1. Put your image file in the same folder as this HTML file.
+           2. Replace "your-image.png" with your actual filename.
+           3. Delete the image-placeholder div below. -->
+      <div class="image-placeholder">
+        <p>&#128444; Add a screenshot or concept art here!</p>
+        <p style="margin-top:8px; font-size:0.8rem;">
+          To add an image: save it in the same folder as this file,<br>
+          then replace this placeholder with:<br>
+          <code style="color:#9080d0;">&lt;img src="your-image.png" alt="describe your image" class="game-image"&gt;</code>
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- ── SECTION 2: GAME GOAL ── -->
+    <section class="section-card" id="goal">
+      <h2><span class="section-number">02</span> Game Goal</h2>
+
+      <!-- EDIT THIS: What is the player trying to do? -->
+      <p>The goal of the game figure out who hit you and get the most tokens</p>
+
+      <div class="info-grid">
+
+        <div class="info-box">
+          <div class="label">&#10003; Win Condition</div>
+          <!-- EDIT THIS -->
+          <div class="value">first to 3-5 tokens wins </div>
+        </div>
+
+        <div class="info-box">
+          <div class="label">&#10007; Lose Condition</div>
+          <!-- EDIT THIS -->
+          <div class="value">if you dont guess right u go to next person.</div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── SECTION 3: CONTROLS ── -->
+    <section class="section-card" id="controls">
+      <h2><span class="section-number">03</span> Player Controls</h2>
+
+      <!-- EDIT THIS: List every control and what it does.
+           Copy and paste more <li> items if you need more controls.
+           For board/card games, describe how a turn works instead. -->
+      <ul class="control-list">
+
+        <li>
+          <span class="key-badge">fool card</span>
+          able to hit random person
+        </li>
+
+        <li>
+          <span class="key-badge"> safe card</span>
+          close ur eyes and see if someone hits u. if they do guess who
+        </li>
+
+        <li>
+       
+
+        <!-- ADD MORE CONTROLS HERE. Example:
+        <li>
+          <span class="key-badge">Space</span>
+          Jump
+        </li>
+        -->
+
+      </ul>
+    </section>
+
+
+    <!-- ── SECTION 4: MECHANICS ── -->
+    <section class="section-card" id="mechanics">
+      <h2><span class="section-number">04</span> Game Mechanics &amp; Logic</h2>
+
+      <!-- EDIT THIS: What are the main things a player can do? -->
+      <p><strong>Main Actions:</strong></p>
+      <ul style="color:#c0b8d8; margin: 8px 0 20px 20px; line-height:2;">
+        <li>hit if you have the fool card if not u gotta guess who </li>
+        <!-- ADD more actions here -->
+      </ul>
+
+      <!-- EDIT THIS: Variables — the numbers that change in your game -->
+      <p style="margin-bottom: 8px;"><strong>Variables:</strong></p>
+      <table class="var-table">
+        <thead>
+          <tr>
+            <th>Variable Name</th>
+            <th>Starting Value</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- EDIT THIS: Change or add rows for your own variables -->
+          <tr>
+            <td>score</td>
+            <td>0</td>
+            <td>Tracks how many points the player has earned</td>
+          </tr>
+          <tr>
+            <td>timeRemaining</td>
+            <td>7-10secs</td>
+            <td>How much time is left to reach the goal</td>
+          </tr>
+          <!-- ADD MORE ROWS HERE. Example:
+          <tr>
+            <td>level</td>
+            <td>1</td>
+            <td>Which level the player is on</td>
+          </tr>
+          -->
+        </tbody>
+      </table>
+
+      <!-- EDIT THIS: If/Then rules — the logic of your game -->
+      <p style="margin-top: 24px; margin-bottom: 8px;"><strong>If / Then Rules:</strong></p>
+      <ul class="rule-list">
+        <!-- Copy and paste <li> items to add more rules -->
+        <li><span class="if-word">If</span> the player guesses right → <span class="then-word">add 10 token</span></li>
+        <li><span class="if-word">If</span> the player guesses wrong   → <span class="then-word">play again</span></li>
+        <li><span class="if-word">If</span> tokens wuals 0 → <span class="then-word">the game ends (lose)</span></li>
+        <li><span class="if-word">If</span> time equals 0 → <span class="then-word">the game ends (lose)</span></li>
+        <li><span class="if-word">If</span> the player reaches 5 tokens→ <span class="then-word">the player wins</span></li>
+      </ul>
+
+    </section>
+
+
+    <!-- ── SECTION 5: GAME LOOP ── -->
+    <section class="section-card" id="loop">
+      <h2><span class="section-number">05</span> Game Loop</h2>
+
+      <p>These steps repeat over and over while the game is running:</p>
+
+      <!-- EDIT THIS: List the steps that repeat in your game -->
+      <ol class="loop-steps">
+        <li>shuffle cards</li>
+        <li>look at cards</li>
+        <li>if you have safe you just close ur eyes and put ur hand on the table</li>
+        <li>if your the fool when everyone closes there eyes choose who u wanna hit and then put ur hand back on the table</li>
+        <li>guess who hit you if u got hit</li>
+        <li>Repeat until the game ends</li>
+        <!-- ADD MORE STEPS HERE if needed -->
+      </ol>
+    </section>
+
+
+    <!-- ── SECTION 6: PLAYTESTING ── -->
+    <section class="section-card" id="playtesting">
+      <h2><span class="section-number">06</span> Playtesting &amp; Changes</h2>
+
+      <p>Changes made after testing the game with real players:</p>
+
+      <!-- EDIT THIS: Describe a problem you found and the fix.
+           Copy this whole block to add more problems. -->
+      <div class="change-block">
+        <div class="problem-label">&#9888; Problem Found</div>
+        <p>too complex.</p>
+        <div class="fix-label">&#10003; Changes Made</div>
+        <p>make simpler</p>
+      </div>
+
+      <!-- ADD ANOTHER CHANGE BLOCK HERE if you have more: -->
+      <!--
+      <div class="change-block">
+        <div class="problem-label">⚠ Problem Found</div>
+        <p>Describe another problem here.</p>
+        <div class="fix-label">✓ Changes Made</div>
+        <p>Describe what you changed here.</p>
+      </div>
+      -->
+
+    </section>
+
+
+    <!-- ── SECTION 7: FLOWCHART ── -->
+    <section class="section-card" id="flowchart">
+      <h2><span class="section-number">07</span> Logic Flowchart</h2>
+
+      <p>This diagram shows how the game logic flows from start to finish:</p>
+
+      <!-- EDIT THIS: You can change the text inside each box.
+           The structure (arrows, branches) is harder to change —
+           ask your teacher if you need help. -->
+      <div class="flowchart">
+
+        <div class="flow-box start-end">Start Game</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box">Set score = 0, health = 3, time = 60</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box decision">Player presses a key?</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box">Move the player</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box decision">Did player hit an obstacle?</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-branch">
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">Yes</div>
+            <div class="flow-box">Lose 1 health</div>
+          </div>
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">No</div>
+            <div class="flow-box">Nothing happens</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box decision">Did player collect an item?</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-branch">
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">Yes</div>
+            <div class="flow-box">Add 10 points</div>
+          </div>
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">No</div>
+            <div class="flow-box">Keep going</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box decision">Is health = 0 OR time = 0?</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-branch">
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">Yes</div>
+            <div class="flow-box start-end">Game Over (Lose)</div>
+          </div>
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">No</div>
+            <div class="flow-box">Keep playing ↑</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-box decision">Did player reach the goal?</div>
+        <div class="flow-arrow">↓</div>
+
+        <div class="flow-branch">
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">Yes</div>
+            <div class="flow-box start-end">You Win!</div>
+          </div>
+          <div class="flow-branch-item">
+            <div class="flow-branch-label">No</div>
+            <div class="flow-box">Loop back up ↑</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── SECTION 8: REFLECTION ── -->
+    <section class="section-card" id="reflection">
+      <h2><span class="section-number">08</span> Designer Reflection</h2>
+
+      <!-- EDIT THIS: Write your personal reflection.
+           What was hard? What did you learn? What would you change? -->
+      <p>
+        The hardest part was trying make sure people will understand what the heck is happeneing
+      </p>
+
+      <p>
+        My game uses logic like boolean true or false. 
+      </p>
+
+      <!-- OPTIONAL: Add a final screenshot or art piece here -->
+
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+    FOOTER — Edit your name and year
+    ============================================================ -->
+  <footer>
+    <p>Created by mercy juarez &nbsp;·&nbsp; Game Design &amp; Programming &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+</body>
+</html>
